@@ -197,10 +197,10 @@ async fn try_digest_auth_with_credentials<C: DigestAuthCredentials>(
   credentials: C,
 ) -> Result<Response> {
   // Store the www-authenticate header for caching (best-effort, ignore parse errors)
-  if let Some(www_auth) = first_response.headers().get(WWW_AUTHENTICATE)
-    && let Ok(www_auth_str) = www_auth.to_str()
-  {
-    credentials.store_context(host, www_auth_str)?;
+  if let Some(www_auth) = first_response.headers().get(WWW_AUTHENTICATE) {
+    if let Ok(www_auth_str) = www_auth.to_str() {
+      credentials.store_context(host, www_auth_str)?;
+    }
   }
 
   if let Some(answer) = get_answer(
